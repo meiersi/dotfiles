@@ -25,6 +25,7 @@ Each directory in `stow/` is one package whose contents mirror `$HOME`:
 | `git`       | `~/.gitconfig` (includes `~/.gitconfig.local`)     |
 | `ideavim`   | `~/.ideavimrc`                                     |
 | `lazygit`   | `~/Library/Application Support/lazygit/config.yml` |
+| `ssh`       | `~/.ssh/config` (1Password SSH agent; includes `~/.ssh/config.local`) |
 | `starship`  | `~/.config/starship.toml`                          |
 | `tmux`      | `~/.tmux.conf`                                     |
 

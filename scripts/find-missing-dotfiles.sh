@@ -26,7 +26,7 @@ SAFE=(
 )
 # Shown for manual review only, never copied (may contain secrets / host names).
 REVIEW=(
-  .ssh/config .bashrc .bash_profile .profile .zshrc .zprofile .inputrc
+  .bashrc .bash_profile .profile .zshrc .zprofile .inputrc
   .config/gh/hosts.yml .npmrc .docker/config.json
 )
 

@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-PACKAGES=(fish git tmux ghostty aerospace starship lazygit ideavim)
+PACKAGES=(fish git tmux ghostty aerospace starship lazygit ideavim ssh)
 
 if ! command -v brew >/dev/null; then
   echo "Install Homebrew first: https://brew.sh" >&2
@@ -20,6 +20,9 @@ brew bundle --file=Brewfile
 # writing into e.g. ~/.config/fish/functions (fisher) don't write into this repo.
 # Fails without changing anything if a target file already exists; move it away
 # (or run `stow --adopt <pkg>` and review the diff) and re-run.
+# ssh refuses a group/world-writable ~/.ssh; create it before stow does.
+mkdir -p -m 700 "$HOME/.ssh"
+
 stow --dir=stow --target="$HOME" --no-folding --restow "${PACKAGES[@]}"
 
 if [ ! -f "$HOME/.gitconfig.local" ]; then
