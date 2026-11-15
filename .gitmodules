@@ -1,42 +1,42 @@
-[submodule "vim/bundle/fugitive"]
-	path = vim/bundle/fugitive
+[submodule "archive/vim-old/bundle/fugitive"]
+	path = archive/vim-old/bundle/fugitive
 	url = http://github.com/tpope/vim-fugitive.git
-[submodule "vim/bundle/supertab"]
-	path = vim/bundle/supertab
+[submodule "archive/vim-old/bundle/supertab"]
+	path = archive/vim-old/bundle/supertab
 	url = http://github.com/ervandew/supertab.git
-[submodule "vim/bundle/nerdtree"]
-	path = vim/bundle/nerdtree
+[submodule "archive/vim-old/bundle/nerdtree"]
+	path = archive/vim-old/bundle/nerdtree
 	url = http://github.com/scrooloose/nerdtree.git
-[submodule "vim/bundle/vim-colors-solarized"]
-	path = vim/bundle/vim-colors-solarized
+[submodule "archive/vim-old/bundle/vim-colors-solarized"]
+	path = archive/vim-old/bundle/vim-colors-solarized
 	url = git://github.com/altercation/vim-colors-solarized.git
-[submodule "vim/bundle/ctrlp"]
-	path = vim/bundle/ctrlp
+[submodule "archive/vim-old/bundle/ctrlp"]
+	path = archive/vim-old/bundle/ctrlp
 	url = git://github.com/kien/ctrlp.vim.git
-[submodule "vim/bundle/speeddating"]
-	path = vim/bundle/speeddating
+[submodule "archive/vim-old/bundle/speeddating"]
+	path = archive/vim-old/bundle/speeddating
 	url = git://github.com/tpope/vim-speeddating.git
-[submodule "vim/bundle/orgmode"]
-	path = vim/bundle/orgmode
+[submodule "archive/vim-old/bundle/orgmode"]
+	path = archive/vim-old/bundle/orgmode
 	url = git://github.com/jceb/vim-orgmode.git
-[submodule "vim/bundle/vim-easymotion"]
-	path = vim/bundle/vim-easymotion
+[submodule "archive/vim-old/bundle/vim-easymotion"]
+	path = archive/vim-old/bundle/vim-easymotion
 	url = https://github.com/Lokaltog/vim-easymotion.git
 [submodule "gnome/terminal-colors-solarized"]
-	path = gnome/terminal-colors-solarized
+	path = archive/gnome/terminal-colors-solarized
 	url = https://github.com/sigurdga/gnome-terminal-colors-solarized.git
 [submodule "bash/dircolors"]
-	path = bash/dircolors
+	path = archive/bash/dircolors
 	url = https://github.com/seebi/dircolors-solarized.git
-[submodule "vim/bundle/tabular"]
-	path = vim/bundle/tabular
+[submodule "archive/vim-old/bundle/tabular"]
+	path = archive/vim-old/bundle/tabular
 	url = git://github.com/godlygeek/tabular.git
-[submodule "vim/bundle/haskell-mode"]
-	path = vim/bundle/haskell-mode
+[submodule "archive/vim-old/bundle/haskell-mode"]
+	path = archive/vim-old/bundle/haskell-mode
 	url = git://github.com/lukerandall/haskellmode-vim.git
-[submodule "vim/bundle/syntastic"]
-	path = vim/bundle/syntastic
+[submodule "archive/vim-old/bundle/syntastic"]
+	path = archive/vim-old/bundle/syntastic
 	url = git://github.com/scrooloose/syntastic.git
-[submodule "vim/bundle/typescript-vim"]
-	path = vim/bundle/typescript-vim
+[submodule "archive/vim-old/bundle/typescript-vim"]
+	path = archive/vim-old/bundle/typescript-vim
 	url = https://github.com/leafgarland/typescript-vim.git

@@ -45,6 +45,7 @@ files that exist there but aren't in `stow/` yet.
 ## Other stuff
 
 `scripts/` holds tools that aren't dotfiles (QMK build for the Voyager, a
-Signed-off-by `prepare-commit-msg` hook). Everything else at the top level
-(`bash/`, `vim/`, `i3/`, `xmonad*`, `ubuntu/`, ...) is from older Linux setups
-and not used by `install.sh`.
+Signed-off-by `prepare-commit-msg` hook).
+
+`archive/` holds configs from older Linux setups (bash, vim, i3, xmonad, ...).
+Nothing there is used by `install.sh`; it's kept for reference only.

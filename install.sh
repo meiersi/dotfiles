@@ -10,6 +10,10 @@ if ! command -v brew >/dev/null; then
   exit 1
 fi
 
+# Docker's install docs ask to trust their tap before installing sbx from it.
+brew tap docker/tap
+brew trust docker/tap || echo "warning: 'brew trust docker/tap' failed; installing sbx may fail" >&2
+
 brew bundle --file=Brewfile
 
 # --no-folding: create real directories and link only files, so that tools

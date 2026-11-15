@@ -35,4 +35,6 @@ brew "yq"
 cask "nikitabobko/tap/aerospace"
 cask "ghostty"
 cask "hiddenbar"
-cask "sbx"      # check the tap with `brew info sbx` on the work Mac if this fails
+# Docker Sandboxes, from Docker's own tap (install.sh runs `brew trust docker/tap` first)
+tap "docker/tap"
+cask "docker/tap/sbx"
