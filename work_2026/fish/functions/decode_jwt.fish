@@ -1,0 +1,1 @@
+../../../stow/fish/.config/fish/functions/decode_jwt.fish

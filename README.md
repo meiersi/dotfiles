@@ -68,6 +68,21 @@ Use `scripts/find-missing-dotfiles.sh` to find config files on that machine
 that aren't in the repo yet. With `--copy`, it copies the safe ones into `stow/`.
 Review everything before committing, because this repo is public.
 
+## Compatibility links (temporary)
+
+The work Mac was set up by symlinking into `work_2026/` and the old top-level
+folders, before this repo used stow. To keep that working, `work_2026/` still
+exists. Every file that moved to `stow/` or `scripts/` is now a symlink to its
+new location, so there is one real copy of each config. Two exceptions:
+`work_2026/.gitconfig` is still the original file (with the work email), and the
+fish plugin files plus `fish_variables` are still tracked there.
+The top-level `bash`, `vim`, `git`, ... entries are symlinks into `archive/`.
+
+Once the work Mac has been switched to stow (see above), delete `work_2026/` and
+the top-level symlinks:
+
+    find . -maxdepth 1 -type l -delete && git rm -r work_2026
+
 ## Layout
 
 Each directory in `stow/` is one package whose contents mirror `$HOME`:

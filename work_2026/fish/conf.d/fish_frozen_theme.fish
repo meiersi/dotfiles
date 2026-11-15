@@ -1,0 +1,1 @@
+../../../stow/fish/.config/fish/conf.d/fish_frozen_theme.fish
