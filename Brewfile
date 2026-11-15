@@ -32,6 +32,7 @@ brew "yq"
 
 # brew "jj"     # jj abbreviations exist in config.fish, but jj isn't brewed on the work Mac
 
+cask "1password"   # SSH agent for ~/.ssh/config (enable in Settings → Developer)
 cask "nikitabobko/tap/aerospace"
 cask "ghostty"
 cask "hiddenbar"

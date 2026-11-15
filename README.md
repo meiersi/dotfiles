@@ -1,52 +1,116 @@
 # dotfiles
 
-macOS setup (fish, tmux, Ghostty, AeroSpace, lazygit, ...), managed with
-[GNU stow](https://www.gnu.org/software/stow/).
+My macOS setup, managed with [GNU stow](https://www.gnu.org/software/stow/):
+fish + starship, tmux, Ghostty, AeroSpace, lazygit + delta, IdeaVim, and the
+1Password SSH agent. Homebrew packages are listed in the `Brewfile`.
 
-## New machine
+## Setting up a new Mac
 
-    git clone https://github.com/meiersi/dotfiles ~/dotfiles
-    cd ~/dotfiles
-    ./install.sh
+1. **Install Homebrew** (this also installs the Xcode command line tools, which provide `git`):
 
-`install.sh` installs the `Brewfile`, symlinks the packages under `stow/` into
-`$HOME`, asks for this machine's git email (written to the untracked
-`~/.gitconfig.local`), and installs the fish plugins (fisher) and tmux plugins (tpm).
+       /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+2. **Clone this repo** over HTTPS (SSH keys only become available once 1Password
+   is set up). It can live anywhere, but the symlinks point into it, so don't move
+   it afterwards. If you do, run `./install.sh` again from the new location.
+
+       mkdir -p ~/p && git clone https://github.com/meiersi/dotfiles ~/p/dotfiles
+       cd ~/p/dotfiles
+
+3. **Run the installer**:
+
+       ./install.sh
+
+   It
+   - trusts the `docker/tap` Homebrew tap (needed for `sbx`) and runs `brew bundle`,
+   - creates `~/.ssh` with mode 700 and symlinks all packages under `stow/` into `$HOME`,
+   - asks for this machine's git email and writes it to `~/.gitconfig.local`,
+   - installs the fish plugins from `fish_plugins` with [fisher](https://github.com/jorgebucaran/fisher),
+   - installs [tpm](https://github.com/tmux-plugins/tpm) and the tmux plugins from `.tmux.conf`.
+
+   It is safe to re-run. If stow reports a conflict, a real file already exists
+   where a symlink should go: see [Adopting an existing machine](#adopting-an-existing-machine).
+
+4. **Finish the setup by hand**, as described in the next section.
+
+### After install.sh
+
+- **1Password:** sign in, then enable *Settings → Developer → Use the SSH agent*.
+  Check with `ssh -T git@github.com`, then switch this repo to SSH:
+  `git remote set-url origin git@github.com:meiersi/dotfiles.git`.
+- **AeroSpace:** open it once and grant Accessibility access. The config has
+  `start-at-login = false`, so add it to the login items (or flip that setting) if
+  it should start automatically.
+- **Hidden Bar:** open it once and enable *Start Hidden Bar when I log in* in its preferences.
+- **Ghostty** starts `/opt/homebrew/bin/fish` itself, so changing the login shell is
+  optional. To make fish the login shell everywhere anyway:
+
+      echo /opt/homebrew/bin/fish | sudo tee -a /etc/shells
+      chsh -s /opt/homebrew/bin/fish
+
+- **sbx** (Docker Sandboxes): run `sbx login`.
+- **Node** (optional): `nvm install lts` (`nvm` comes from the nvm.fish plugin).
+- **IdeaVim** (optional): install IntelliJ and the IdeaVim plugin; `~/.ideavimrc` is already linked.
+- **Machine-specific config** that shouldn't be in this public repo goes in the
+  untracked `~/.gitconfig.local` (e.g. a work email) and `~/.ssh/config.local`
+  (e.g. extra hosts).
+
+## Adopting an existing machine
+
+On a machine whose config files already exist as regular files, stow refuses to
+overwrite them. Either delete the files that the repo already has, or let stow
+move them into the repo and then compare with git:
+
+    stow --adopt <package>   # replaces the repo copy with the machine's file
+    git diff                 # keep what you want, `git checkout -- <file>` the rest
+
+Use `scripts/find-missing-dotfiles.sh` to find config files on that machine
+that aren't in the repo yet. With `--copy`, it copies the safe ones into `stow/`.
+Review everything before committing, because this repo is public.
 
 ## Layout
 
 Each directory in `stow/` is one package whose contents mirror `$HOME`:
 
-| package     | links                                              |
-|-------------|----------------------------------------------------|
-| `aerospace` | `~/.aerospace.toml`                                |
-| `fish`      | `~/.config/fish/{config.fish,fish_plugins,functions/*,conf.d/*}` |
-| `ghostty`   | `~/.config/ghostty/config`                         |
-| `git`       | `~/.gitconfig` (includes `~/.gitconfig.local`)     |
-| `ideavim`   | `~/.ideavimrc`                                     |
-| `lazygit`   | `~/Library/Application Support/lazygit/config.yml` |
-| `ssh`       | `~/.ssh/config` (1Password SSH agent; includes `~/.ssh/config.local`) |
-| `starship`  | `~/.config/starship.toml`                          |
-| `tmux`      | `~/.tmux.conf`                                     |
+| package     | links                                                                  |
+|-------------|------------------------------------------------------------------------|
+| `aerospace` | `~/.aerospace.toml`                                                    |
+| `fish`      | `~/.config/fish/{config.fish,fish_plugins,functions/*,conf.d/*}`       |
+| `ghostty`   | `~/.config/ghostty/config`                                             |
+| `git`       | `~/.gitconfig` (includes `~/.gitconfig.local`)                         |
+| `ideavim`   | `~/.ideavimrc`                                                         |
+| `lazygit`   | `~/Library/Application Support/lazygit/config.yml`                     |
+| `ssh`       | `~/.ssh/config` (1Password SSH agent; includes `~/.ssh/config.local`)  |
+| `starship`  | `~/.config/starship.toml`                                              |
+| `tmux`      | `~/.tmux.conf`                                                         |
 
-`.stowrc` sets `--dir=stow --target=~ --no-folding`, so from the repo root:
+Other files:
 
-    stow -R fish      # re-link after adding files to a package
-    stow -D fish      # remove a package's links
+- `Brewfile`: Homebrew formulae and casks (top-level packages only).
+- `install.sh`: the bootstrap script described above.
+- `.stowrc`: sets `--dir=stow --target=~ --no-folding` for `stow` run from the repo root.
+- `scripts/`: tools that aren't dotfiles (QMK build for the Voyager keyboard, a
+  Signed-off-by `prepare-commit-msg` git hook).
+- `archive/`: configs from older Linux setups (bash, vim, i3, xmonad, ...),
+  kept for reference only. Nothing there is used.
 
-Add a new file: move it into the package at the same relative path, then `stow -R <pkg>`.
-Or let stow do the move: `stow --adopt <pkg>` and review `git diff`.
+Not tracked on purpose: the plugin files fisher installs, `fish_variables` (fish
+recreates it), `~/.gitconfig.local`, `~/.ssh/config.local`, and anything containing secrets.
 
-Not tracked on purpose: fisher-installed plugin files and `fish_variables`
-(regenerated by `fisher update` / fish), `~/.gitconfig.local`, anything with secrets.
+## Day to day
 
-`scripts/find-missing-dotfiles.sh` (run on an existing machine) lists config
-files that exist there but aren't in `stow/` yet.
+Run these from the repo root:
 
-## Other stuff
+    stow -R fish             # re-link a package after adding/removing files in it
+    stow -D fish             # remove a package's links
+    stow -n -v fish          # dry run: show what would be linked
 
-`scripts/` holds tools that aren't dotfiles (QMK build for the Voyager, a
-Signed-off-by `prepare-commit-msg` hook).
-
-`archive/` holds configs from older Linux setups (bash, vim, i3, xmonad, ...).
-Nothing there is used by `install.sh`; it's kept for reference only.
+- **Track a new config file:** move it to the same relative path inside a package
+  (or a new `stow/<package>/`) and run `stow -R <package>`. Add new packages to
+  `PACKAGES` in `install.sh` and to the table above.
+- **Edit config:** edit the file in `~` as usual; it's a symlink into the repo,
+  so the change shows up in `git status`.
+- **Fish plugins:** `fisher install <plugin>` / `fisher remove <plugin>` updates
+  `fish_plugins` in the repo through the symlink. Commit that file.
+- **Homebrew:** add packages to the `Brewfile` and run `brew bundle`. To see what's
+  installed but not listed there: `brew bundle cleanup` (dry run without `--force`).
