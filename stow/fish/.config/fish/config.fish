@@ -1,3 +1,8 @@
+# Homebrew (Apple Silicon). Ghostty starts fish directly, so nothing else sets this up.
+if test -x /opt/homebrew/bin/brew
+    /opt/homebrew/bin/brew shellenv fish | source
+end
+
 if status is-interactive
     # Commands to run in interactive sessions can go here
 

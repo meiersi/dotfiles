@@ -1,6 +1,6 @@
 [user]
 	name = Simon Meier
-	email = simon@digitalasset.com
+	# email is set per machine in ~/.gitconfig.local (see include at the end)
 [color]
     ui = true
     diff = auto
@@ -21,3 +21,7 @@
     up = !sh -c 'git stash && git pull && git stash pop'
 [init]
 	defaultBranch = main
+
+# Machine-local overrides (user.email, signing keys, ...). Not tracked.
+[include]
+	path = ~/.gitconfig.local
