@@ -104,6 +104,7 @@ Other files:
 
 - `Brewfile`: Homebrew formulae and casks (top-level packages only).
 - `install.sh`: the bootstrap script described above.
+- `sandbox-setup.sh`, `flake.nix`: setup for Linux sandboxes, see below.
 - `.stowrc`: sets `--dir=stow --target=~ --no-folding` for `stow` run from the repo root.
 - `scripts/`: tools that aren't dotfiles (QMK build for the Voyager keyboard, a
   Signed-off-by `prepare-commit-msg` git hook).
@@ -136,14 +137,17 @@ Run these from the repo root:
   then commit the lockfile. Treesitter parsers are compiled locally, which needs
   `tree-sitter` and a C compiler.
 
-## Neovim in a Docker sandbox
+## Linux sandboxes
 
-The config needs Nvim 0.12 or newer, and Debian's `neovim` package is older, so
-install it from nixpkgs and link only the `nvim` package:
+`sandbox-setup.sh` sets these dotfiles up in a Linux sandbox, such as a Docker
+sandbox (`sbx`), whose workspace bootstrap runs it automatically. It
+- installs `sandbox-tools` from `flake.nix` (Neovim, stow, tree-sitter, gcc, fzf,
+  ripgrep, fd) into the nix profile, pinned by `flake.lock`, and reinstalls them
+  when either file changes. Run `nix flake update` to update them.
+- links the stow packages listed in its `PACKAGES` (only `nvim` for now) into `$HOME`.
 
-    nix profile install github:NixOS/nixpkgs/nixpkgs-unstable#{neovim,tree-sitter,gcc,fzf,ripgrep,fd}
-    sudo apt-get install -y stow
-    stow --dir=<dotfiles>/stow --target="$HOME" --no-folding nvim
+Neovim comes from nixpkgs because the config needs Nvim 0.12 or newer, and Debian's
+package is older. The first `nvim` start installs the plugins and parsers.
 
 `unnamedplus` copies through the sandbox's `wl-copy` shim. Enable it once on the
 host with `sbx settings set clipboard.textCopy true`.
