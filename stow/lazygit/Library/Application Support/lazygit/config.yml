@@ -25,6 +25,7 @@ git:
         --syntax-theme='Monokai Extended'
 
 gui:
+  promptToReturnFromSubprocess: false
   theme:
     selectedLineBgColor:
       # - '#3c4e53'
