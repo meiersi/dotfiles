@@ -39,12 +39,12 @@ customCommands:
   - key: 'b'
     context: 'files'
     description: 'View selected file with bat'
-    command: 'bat --paging=always -- {{.SelectedFile.Name | quote}}'
+    command: "bat --theme='Monokai Extended' --paging=always -- {{.SelectedFile.Name | quote}}"
     output: terminal
   - key: 'b'
     context: 'commitFiles'
     description: 'View selected file with bat (as of the selected commit)'
     command: >-
       git show {{.SelectedCommit.Hash}}:{{.SelectedCommitFile.Name | quote}}
-      | bat --paging=always --file-name {{.SelectedCommitFile.Name | quote}}
+      | bat --theme='Monokai Extended' --paging=always --file-name {{.SelectedCommitFile.Name | quote}}
     output: terminal
