@@ -12,6 +12,10 @@ brew "direnv"
 brew "fzf"
 brew "tmux"
 
+# editor; tree-sitter-cli compiles the nvim-treesitter parsers
+brew "neovim"
+brew "tree-sitter-cli"
+
 # git
 brew "git"
 brew "git-delta"

@@ -1,7 +1,7 @@
 # dotfiles
 
 My macOS setup, managed with [GNU stow](https://www.gnu.org/software/stow/):
-fish + starship, tmux, Ghostty, AeroSpace, lazygit + delta, IdeaVim, and the
+fish + starship, tmux, Ghostty, AeroSpace, lazygit + delta, Neovim, IdeaVim, and the
 1Password SSH agent. Homebrew packages are listed in the `Brewfile`.
 
 ## Setting up a new Mac
@@ -95,6 +95,7 @@ Each directory in `stow/` is one package whose contents mirror `$HOME`:
 | `git`       | `~/.gitconfig` (includes `~/.gitconfig.local`)                         |
 | `ideavim`   | `~/.ideavimrc`                                                         |
 | `lazygit`   | `~/Library/Application Support/lazygit/config.yml`                     |
+| `nvim`      | `~/.config/nvim/{init.lua,nvim-pack-lock.json}`                        |
 | `ssh`       | `~/.ssh/config` (1Password SSH agent; includes `~/.ssh/config.local`)  |
 | `starship`  | `~/.config/starship.toml`                                              |
 | `tmux`      | `~/.tmux.conf`                                                         |
@@ -129,3 +130,20 @@ Run these from the repo root:
   `fish_plugins` in the repo through the symlink. Commit that file.
 - **Homebrew:** add packages to the `Brewfile` and run `brew bundle`. To see what's
   installed but not listed there: `brew bundle cleanup` (dry run without `--force`).
+- **Neovim plugins:** listed in `vim.pack.add()` in `init.lua`, pinned in
+  `nvim-pack-lock.json`. A new machine installs the pinned revisions on first start.
+  `:lua vim.pack.update()` shows a diff of available updates; confirm with `:write`,
+  then commit the lockfile. Treesitter parsers are compiled locally, which needs
+  `tree-sitter` and a C compiler.
+
+## Neovim in a Docker sandbox
+
+The config needs Nvim 0.12 or newer, and Debian's `neovim` package is older, so
+install it from nixpkgs and link only the `nvim` package:
+
+    nix profile install github:NixOS/nixpkgs/nixpkgs-unstable#{neovim,tree-sitter,gcc,fzf,ripgrep,fd}
+    sudo apt-get install -y stow
+    stow --dir=<dotfiles>/stow --target="$HOME" --no-folding nvim
+
+`unnamedplus` copies through the sandbox's `wl-copy` shim. Enable it once on the
+host with `sbx settings set clipboard.textCopy true`.

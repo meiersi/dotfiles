@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-PACKAGES=(fish git tmux ghostty aerospace starship lazygit ideavim ssh)
+PACKAGES=(fish git tmux ghostty aerospace starship lazygit nvim ideavim ssh)
 
 # A fresh Homebrew install isn't on PATH until the shell profile is set up.
 if ! command -v brew >/dev/null && [ -x /opt/homebrew/bin/brew ]; then

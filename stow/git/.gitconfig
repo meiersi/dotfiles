@@ -5,7 +5,7 @@
     ui = true
     diff = auto
 [core]
-	editor = vim
+	editor = nvim
 	excludesfile = ~/.gitexclude
 [push]
 	default = current
