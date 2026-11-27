@@ -33,3 +33,10 @@ gui:
       - '#384839'
     inactiveViewSelectedLineBgColor:
       - '#403e41'
+
+customCommands:
+  - key: 's'
+    context: 'files'
+    description: 'View selected file with bat'
+    command: 'bat --paging=always -- {{.SelectedFile.Name | quote}}'
+    output: terminal
